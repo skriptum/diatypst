@@ -56,7 +56,7 @@
     title: title,
     author: authors,
   )
-  set heading(numbering: heading-numbering)
+  set heading(numbering: heading-numbering) if heading-numbering != none
   let section_counter = counter("section")
 
   // PAGE----------------------------------------------
@@ -84,7 +84,7 @@
               #set text(1.4em, weight: "bold", fill: bg-color)
               #v(space / 2)
               #heading.body
-              #if not heading.location().page() == page [
+              #if not heading.location().page() == page and slide-numbering != none [
                 #{numbering(slide-numbering, page - heading.location().page() + 1)}
               ]
             ]
@@ -92,7 +92,7 @@
             set text(1.4em, weight: "bold", fill: title-color)
             v(space / 2)
             heading.body
-            if not heading.location().page() == page [
+            if not heading.location().page() == page and slide-numbering != none [
               #{numbering(slide-numbering, page - heading.location().page() + 1)}
             ]
           }
