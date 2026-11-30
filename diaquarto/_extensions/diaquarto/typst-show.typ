@@ -12,7 +12,7 @@
 //   - https://typst.app/docs/tutorial/making-a-template/
 //   - https://github.com/typst/templates
 
-#import "@preview/diatypst:0.10.1": slides
+#import "@preview/diatypst:0.11": slides
 
 // some logic to convert the date string into a typst datetime object
 $if(date)$
