@@ -71,27 +71,39 @@ Then, insert your content.
 
 all available Options to initialize the template with
 
+**Basics**
+
 | Keyword       | Description                                                  | Default              |
 | ------------- | ------------------------------------------------------------ | -------------------- |
-| *title*       | Title of your Presentation, visible also in footer           | `none` but required! |
-| *subtitle*    | Subtitle, also visible in footer                             | `none`               |
-| *date*        | a normal string presenting your date                         | `none`               |
-| *authors*     | either string or array of strings                            | `none`               |
-| *layout*      | one of "small", "medium", "large", adjusts sizing of the elements on the slides | `"medium"`           |
-| *ratio*       | aspect ratio of the slides, e.g 16/9                         | `4/3`                |
-| *title-color* | Color to base the Elements of the Presentation on            | `blue.darken(50%)`   |
-| *bg-color*    | Background color of the slides, can be any color             | `white`              |
+| *title*    | Title of your Presentation, visible also in footer | `none` but required! |
+| *subtitle* | Subtitle, also visible in footer                   | `none`               |
+| *date*     | a normal string presenting your date              | `none`               |
+| *authors*  | either string or array of strings                  | `none`               |
+| *logo* | logo file to display on the first slide | `none` |
+
+**Styling**
+
+| Keyword       | Description                                                  | Default            |
+| ------------- | ------------------------------------------------------------ | ------------------ |
+| *layout*      | one of "small", "medium", "large", adjusts sizing of the elements on the slides | `"medium"`         |
+| *ratio*       | aspect ratio of the slides, e.g 16/9                         | `4/3`              |
+| *title-color* | Color to base the Elements of the Presentation on            | `blue.darken(50%)` |
+| *bg-color*    | Background color of the slides, can be any color             | `white`            |
+| *theme*       | slide theme, either "normal" or "full"                       | `"normal"`         |
+
+**Slide Components**
+
+| Keyword       | Description                                                  | Default              |
+| ------------- | ------------------------------------------------------------ | -------------------- |
 | *count*       | page counter style, either "dot", "number", "dot-section", or `none` | `"dot"`              |
+| *toc*         | whether to display the table of contents                     | `true`               |
 | *heading-numbering* | numbering of headings in toc | "1.a" |
 | *slide-numbering* | numbering of continuation slides | "(i)" |
 | *footer*      | whether to display the footer at the bottom                  | `true`               |
-| *toc*         | whether to display the table of contents                     | `true`               |
 | *footer-title*| custom text in the footer title (left)                       | same as *title*      |
 | *footer-subtitle*| custom text in the footer subtitle (right)                | same as *subtitle*   |
-| *theme*       | slide theme, either "normal" or "full"                       | `"normal"`           |
 | *first-slide* | whether to include the default title slide                   | `true` |
-| *logo* | logo file to display on the first slide | `none` |
-| institute | Affiliation / context to display below author on title slide | `none` |
+
 
 Notes: 
 
@@ -101,7 +113,7 @@ Notes:
   - `"number"` displays a simple page number (e.g `7 / 11`)
 - *title-color:* its advisable to choose a darker color (you can always darken a color in typst, e.g `rgb("#ff851b").darken(50%)`) as its supposed to contrast with the background
 
-diatypst also comes with some sensible default styling for common elements in presentations (tables, links to slides, etc). See [the docs](https://mdwm.org/diatypst/styling.html) for more information.
+diatypst also comes with some sensible default styling for common elements in presentations (tables, lists,  references, etc). See [the docs](https://mdwm.org/diatypst/styling.html) for more information.
 
 
 ### Custom Title Slide
@@ -151,7 +163,7 @@ format:
     title-color: "013220" # Any Hex code for the title color (without #)
 ```
 
-All of the options available in the Typst template are also available in the Quarto extension. For a deeper dive of the Quarto extension, see the [Docs on Quarto](https://mdwm.org/diatypst/quarto.html).
+All of the options available in the Typst template are also available in the Quarto extension. For a deeper dive of the Quarto extension, see the [Docs](https://mdwm.org/diatypst/quarto.html).
 
 ## Inspiration
 
