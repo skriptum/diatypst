@@ -18,6 +18,8 @@
   first-slide: true,
   bg-color: white,
   count: "dot",
+  heading-numbering: "1.a",
+  slide-numbering: "(i)",
   footer: true,
   toc: true,
   theme: "normal",
@@ -54,7 +56,7 @@
     title: title,
     author: authors,
   )
-  set heading(numbering: "1.a")
+  set heading(numbering: heading-numbering) if heading-numbering != none
   let section_counter = counter("section")
 
   // PAGE----------------------------------------------
@@ -82,16 +84,16 @@
               #set text(1.4em, weight: "bold", fill: bg-color)
               #v(space / 2)
               #heading.body
-              #if not heading.location().page() == page [
-                #{numbering("(i)", page - heading.location().page() + 1)}
+              #if not heading.location().page() == page and slide-numbering != none [
+                #{numbering(slide-numbering, page - heading.location().page() + 1)}
               ]
             ]
           } else if (theme == "normal") {
             set text(1.4em, weight: "bold", fill: title-color)
             v(space / 2)
             heading.body
-            if not heading.location().page() == page [
-              #{numbering("(i)", page - heading.location().page() + 1)}
+            if not heading.location().page() == page and slide-numbering != none [
+              #{numbering(slide-numbering, page - heading.location().page() + 1)}
             ]
           }
         }
