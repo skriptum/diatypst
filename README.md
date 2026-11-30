@@ -113,8 +113,6 @@ Notes:
   - `"number"` displays a simple page number (e.g `7 / 11`)
 - *title-color:* its advisable to choose a darker color (you can always darken a color in typst, e.g `rgb("#ff851b").darken(50%)`) as its supposed to contrast with the background
 
-diatypst also comes with some sensible default styling for common elements in presentations (tables, lists,  references, etc). See [the docs](https://mdwm.org/diatypst/styling.html) for more information.
-
 
 ### Custom Title Slide
 
@@ -142,6 +140,14 @@ To do that, you have to add your custom slide before calling `slides.with`. You 
 ```
 
 A more thorough explanation with examples is in the [Docs](https://mdwm.org/diatypst/guides/first-slide.html).
+
+## Default Styling
+
+diatypst also comes with some sensible default styling for common elements in presentations (tables, lists,  references, etc):
+
+![example_styling](./screenshots/example_styling.png)
+
+See [the docs](https://mdwm.org/diatypst/styling.html) for more information on how to create these.
 
 ## Quarto
 
