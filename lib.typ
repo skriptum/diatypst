@@ -79,10 +79,15 @@
         let heading-p2 = if heading-l2 != none { heading-l2.location().page() } else { 0 }
 
         let (heading-body, heading-loc) = if heading-p2 >= heading-p1 and heading-l2 != none {
+        	// Standard behaviour
         	(heading-l2.body, heading-p2)
         } else if heading-l1 != none {
+        	// Level 1 header added w/o level 2 header, we use level 1 body
         	(heading-l1.body, heading-p1 + 1)
-        } else { (none, none) }
+        } else {
+        	// We don't output header al all
+        	(none, none)
+        }
 
         let header-content(fill) = {
           set text(1.4em, weight: "bold", fill: fill)
