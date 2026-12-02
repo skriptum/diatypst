@@ -1,4 +1,4 @@
-#import "@preview/diatypst:0.10.1": *
+#import "@preview/diatypst:0.11": *
 
 #show: slides.with(
   title: "Diatypst", // Required

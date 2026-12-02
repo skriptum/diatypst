@@ -8,7 +8,7 @@
   // Optional Style Options
   title-color: blue.darken(50%),
   ratio: 4/3, // aspect ratio of the slides, any valid number
-  layout: "medium", // one of "small", "medium", "large"
+  layout: "large", // one of "small", "medium", "large"
   toc: true,
   count: "dot", // one of "dot", "dot-section", "number", or none
   footer: true,
@@ -36,19 +36,21 @@ Features:
 
 This short presentation is a showcase of the features and options of _diatypst_.
 
-Created with _diatypst_ v0.10.1, for the latest version and documentation, see the #link("https://mdwm.org/diatypst/")[diatypst guides].
+Created with _diatypst_ v0.11, for the latest version and documentation, see the #link("https://mdwm.org/diatypst/")[diatypst guides].
 
 == Usage
 
 To start a presentation, initialize it in your typst document:
 
 ```typst
-#import "@preview/diatypst:0.10.1": *
+#import "@preview/diatypst:0.11": *
 #show: slides.with(
   title: "Diatypst", // Required
   subtitle: "easy slides in typst",
   date: "01.07.2024",
   authors: ("John Doe"),
+  title-color: blue.darken(50%),
+  ... // more options
 )
 ...
 ```
@@ -60,40 +62,64 @@ Then, insert your content.
 
 == Options
 
-To start a presentation, only the title key is needed, all else is optional!
+These are the basic options you can set when calling `#show: slides.with(...)`:
 
-Basic Content Options:
 #table(
-  columns: 3,
-  [*Keyword*], [*Description*], [*Default*],
-  [_title_], [Title of your Presentation, visible also in footer], [`none` (required!)],
-  [_subtitle_], [Subtitle, also visible in footer], [`none`],
-  [_date_], [a normal string presenting your date], [`none`],
-  [_authors_], [either string or array of strings], [`none`],
-  [_footer-title_], [custom text in the footer title (left)], [same as `title`],
-  [_footer-subtitle_], [custom text in the footer subtitle (right)], [same as `subtitle`],
+  columns: (auto, 1fr, auto),
+  table.header(
+    [*Keyword*],
+    [*Description*],
+    [*Default*],
+  ),
+  [*title*], [Title of your Presentation, visible also in footer], [`none` but required!],
+  [*subtitle*], [Subtitle, also visible in footer], [`none`],
+  [*date*], [A normal string presenting your date], [`none`],
+  [*authors*], [Either string or array of strings], [`none`],
+  [*logo*], [Logo file to display on the first slide], [`none`],
 )
 
-#pagebreak()
+Ofc you can also control the styling and slide components, see next slides -> 
 
-Advanced Styling Options:
+== Styling
+
+These are some more advanced options to style your slides, e.g. colors, layout, and theme.
+
 #table(
-  columns: 3,
-  [*Keyword*], [*Description*], [*Default*],
-  [_layout_], [one of _small, medium, large_, adjusts sizing of the elements on the slides], [`"medium"`],
-  [_ratio_], [aspect ratio of the slides, e.g., 16/9], [`4/3`],
-  [_title-color_], [Color to base the Elements of the Presentation on], [`blue.darken(50%)`],
-  [_bg-color_], [Background color of the slides, can be any color], [`white`],
-  [_count_], [one of _dot, number, none_, adjusts the style of page counter in the right corner], [`"dot"`],
-  [_footer_], [whether to display the footer at the bottom], [`true`],
-  [_toc_], [whether to display the table of contents], [`true`],
-  [_theme_], [one of _normal, full_, adjusts the theme of the slide], [`"normal"`],
-  [_first-slide_], [whether to include the default title slide], [`true`],
-  [_logo_], [path to a logo image, can be any image], [`none`],
-  [_institute_], [string or array of strings, adds an institute to the title slide], [`none`],
+  columns: (auto, 1fr, auto),
+  table.header(
+    [*Keyword*],
+    [*Description*],
+    [*Default*],
+  ),
+  [*layout*], [One of "small", "medium", "large", adjusts sizing of the elements on the slides], [`"medium"`],
+  [*ratio*], [Aspect ratio of the slides, e.g. 16/9], [`4/3`],
+  [*title-color*], [Color to base the elements of the presentation on], [`blue.darken(50%)`],
+  [*bg-color*], [Background color of the slides, can be any color], [`white`],
+  [*theme*], [Slide theme, either "normal" or "full"], [`"normal"`],
 )
 
-The full theme adds more styling to the slides, similar to a a full LaTeX beamer theme.
+Note: the full theme adds more styling to the slides, similar to a a full LaTeX beamer theme.
+
+== Slide Components
+
+These options control the slide components, e.g. page counter, table of contents, and footer.
+
+#table(
+  columns: (auto, 1fr, auto),
+  table.header(
+    [*Keyword*],
+    [*Description*],
+    [*Default*],
+  ),
+  [*count*], [Page counter style, either "dot", "number", "dot-section", or `none`], [`"dot"`],
+  [*toc*], [Whether to display the table of contents], [`true`],
+  [*heading-numbering*], [Numbering of headings in toc], [`"1.a"`],
+  [*slide-numbering*], [Numbering of continuation slides], [`"(i)"`],
+  [*footer*], [Whether to display the footer at the bottom], [`true`],
+  [*footer-title*], [Custom text in the footer title (left)], [Same as *title*],
+  [*footer-subtitle*], [Custom text in the footer subtitle (right)], [Same as *subtitle*],
+  [*first-slide*], [Whether to include the default title slide], [`true`],
+)
 
 = Default Styling in diatypst
 
