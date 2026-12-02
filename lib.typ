@@ -69,19 +69,31 @@
     header: [
       #context {
         let page = here().page()
-        let headings = query(selector(heading.where(level: 2)))
-        let heading = headings.rev().find(x => x.location().page() <= page)
+
+        let headings-l1 = query(selector(heading.where(level: 1)))
+        let heading-l1 = headings-l1.rev().find(x => x.location().page() <= page)
+        let heading-p1 = if heading-l1 != none { heading-l1.location().page() } else { 0 }
+
+        let headings-l2 = query(selector(heading.where(level: 2)))
+        let heading-l2 = headings-l2.rev().find(x => x.location().page() <= page)
+        let heading-p2 = if heading-l2 != none { heading-l2.location().page() } else { 0 }
+
+        let (heading-body, heading-loc) = if heading-p2 >= heading-p1 and heading-l2 != none {
+        	(heading-l2.body, heading-p2)
+        } else if heading-l1 != none {
+        	(heading-l1.body, heading-p1 + 1)
+        } else { (none, none) }
 
         let header-content(fill) = {
           set text(1.4em, weight: "bold", fill: fill)
           v(space / 2)
-          heading.body
-          if not heading.location().page() == page and slide-numbering != none [
-            #{numbering(slide-numbering, page - heading.location().page() + 1)}
+          heading-body
+          if not heading-loc == page and slide-numbering != none [
+            #{numbering(slide-numbering, page - heading-loc + 1)}
           ]
         }
 
-        if heading != none {
+        if heading-body != none {
           set align(top)
           if (theme == "full") {
             block(
