@@ -70,35 +70,24 @@
       #context {
         let page = here().page()
 
-        let headings-l1 = query(selector(heading.where(level: 1)))
-        let heading-l1 = headings-l1.rev().find(x => x.location().page() <= page)
-        let heading-p1 = if heading-l1 != none { heading-l1.location().page() } else { 0 }
-
-        let headings-l2 = query(selector(heading.where(level: 2)))
-        let heading-l2 = headings-l2.rev().find(x => x.location().page() <= page)
-        let heading-p2 = if heading-l2 != none { heading-l2.location().page() } else { 0 }
-
-        let (heading-body, heading-loc) = if heading-p2 >= heading-p1 and heading-l2 != none {
-        	// Standard behaviour
-        	(heading-l2.body, heading-p2)
-        } else if heading-l1 != none {
-        	// Level 1 header added w/o level 2 header, we use level 1 body
-        	(heading-l1.body, heading-p1 + 1)
-        } else {
-        	// We don't output header al all
-        	(none, none)
-        }
+        let headings = query(heading.where(level: 1).or(heading.where(level: 2)))
+        let heading = headings.rev().find(x => x.location().page() <= page)
+        let heading-page = if heading != none {
+        	// (2 - heading.level) adds 1 if last heading is of level 1
+        	// It means that we didn't provided a level 2 heading
+        	heading.location().page() + (2 - heading.level)
+        } else { 0 }
 
         let header-content(fill) = {
           set text(1.4em, weight: "bold", fill: fill)
           v(space / 2)
-          heading-body
-          if not heading-loc == page and slide-numbering != none [
-            #{numbering(slide-numbering, page - heading-loc + 1)}
+          heading.body
+          if not heading-page == page and slide-numbering != none [
+            #{numbering(slide-numbering, page - heading-page + 1)}
           ]
         }
 
-        if heading-body != none {
+        if heading != none {
           set align(top)
           if (theme == "full") {
             block(
