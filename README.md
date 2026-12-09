@@ -34,6 +34,8 @@ These example slides and a usage guide are available in the `example` Folder on 
 
 *The Full Theme more closely resembles a Beamer Theme, while the normal theme is a bit simpler (without being boring)*
 
+---
+
 ## Usage
 
 To start a presentation, initialize it in your typst document:
@@ -67,6 +69,8 @@ Then, insert your content.
 
 *diatypst* is also available on the [Typst Universe](https://typst.app/universe/package/diatypst) for easy importing into a project on typst.app
 
+---
+
 ## Options
 
 all available Options to initialize the template with
@@ -81,6 +85,8 @@ all available Options to initialize the template with
 | *authors*  | either string or array of strings                  | `none`               |
 | *logo* | logo file to display on the first slide | `none` |
 
+
+
 **Styling**
 
 | Keyword       | Description                                                  | Default            |
@@ -90,6 +96,8 @@ all available Options to initialize the template with
 | *title-color* | Color to base the Elements of the Presentation on            | `blue.darken(50%)` |
 | *bg-color*    | Background color of the slides, can be any color             | `white`            |
 | *theme*       | slide theme, either "normal" or "full"                       | `"normal"`         |
+
+
 
 **Slide Components**
 
@@ -140,6 +148,8 @@ To do that, you have to add your custom slide before calling `slides.with`. You 
 ```
 
 A more thorough explanation with examples is in the [Docs](https://mdwm.org/diatypst/guides/first-slide.html).
+
+---
 
 ## Default Styling
 

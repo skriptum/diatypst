@@ -95,7 +95,7 @@
               fill: title-color,
               height: space * 0.85,
               outset: (x: 0.5 * space),
-              body: header-content(bg-color)
+              header-content(bg-color)
             )
           } else if (theme == "normal") {
             header-content(title-color)
