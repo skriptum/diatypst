@@ -69,8 +69,23 @@
     header: [
       #context {
         let page = here().page()
-        let headings = query(selector(heading.where(level: 2)))
+
+        let headings = query(heading.where(level: 1).or(heading.where(level: 2)))
         let heading = headings.rev().find(x => x.location().page() <= page)
+        let heading-page = if heading != none {
+        	// (2 - heading.level) adds 1 if last heading is of level 1
+        	// It means that we didn't provided a level 2 heading
+        	heading.location().page() + (2 - heading.level)
+        } else { 0 }
+
+        let header-content(fill) = {
+          set text(1.4em, weight: "bold", fill: fill)
+          v(space / 2)
+          heading.body
+          if not heading-page == page and slide-numbering != none [
+            #{numbering(slide-numbering, page - heading-page + 1)}
+          ]
+        }
 
         if heading != none {
           set align(top)
@@ -79,25 +94,14 @@
               width: 100%,
               fill: title-color,
               height: space * 0.85,
-              outset: (x: 0.5 * space)
-            )[
-              #set text(1.4em, weight: "bold", fill: bg-color)
-              #v(space / 2)
-              #heading.body
-              #if not heading.location().page() == page and slide-numbering != none [
-                #{numbering(slide-numbering, page - heading.location().page() + 1)}
-              ]
-            ]
+              outset: (x: 0.5 * space),
+              body: header-content(bg-color)
+            )
           } else if (theme == "normal") {
-            set text(1.4em, weight: "bold", fill: title-color)
-            v(space / 2)
-            heading.body
-            if not heading.location().page() == page and slide-numbering != none [
-              #{numbering(slide-numbering, page - heading.location().page() + 1)}
-            ]
-          }
-        }
-    }
+            header-content(title-color)
+        	}
+      	}
+    	}
   // COUNTER ============================================================
 
     #if count == "dot" {
